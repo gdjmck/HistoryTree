@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界历史树 · World History Tree</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部工具栏 -->
+    <header id="toolbar">
+      <div class="tb-row tb-row-main">
+        <div class="brand">
+          <span class="brand-icon">🌳</span>
+          <span class="brand-title">世界历史树</span>
+        </div>
+
+        <div class="search-wrap">
+          <input type="text" id="search-input" placeholder="搜索事件（按 / 聚焦）..." autocomplete="off">
+          <div id="search-results" class="search-dropdown"></div>
+        </div>
+
+        <div id="era-presets" class="era-presets"></div>
+
+        <div class="tb-spacer"></div>
+
+        <div class="scale-toggle" title="时间轴刻度模式">
+          <button class="scale-mode-btn active" data-mode="compressed">压缩刻度</button>
+          <button class="scale-mode-btn" data-mode="linear">线性刻度</button>
+        </div>
+
+        <button id="drawer-open-btn" class="btn-toolbar" style="display:none;">打开面板</button>
+      </div>
+
+      <div class="tb-row tb-row-sub">
+        <div id="category-filters" class="category-filters"></div>
+        <div class="tb-divider"></div>
+        <label class="tb-check">
+          <input type="checkbox" id="toggle-links-cb" checked>
+          <span>跨区联系</span>
+        </label>
+        <label class="tb-check">
+          <input type="checkbox" id="only-starred-cb">
+          <span>仅显示★区域</span>
+        </label>
+        <div class="tb-btn-group">
+          <button id="expand-all-btn" class="btn-xs">全部展开</button>
+          <button id="collapse-all-btn" class="btn-xs">全部折叠</button>
+        </div>
+        <div class="tb-hint">滚轮缩放 · 拖拽平移 · 单击空白钉住年份对比 · Alt+滚轮上下滚动</div>
+      </div>
+    </header>
+
+    <!-- 主体区（左侧时间树 + 右侧抽屉） -->
+    <div id="workspace">
+      <div id="timeline-pane">
+        <!-- 顶部固定时间轴 -->
+        <div id="axis-row">
+          <div id="axis-corner">区域 / 时代</div>
+          <div id="axis-svg-wrap">
+            <svg id="axis-svg"></svg>
+          </div>
+        </div>
+
+        <!-- 主区域：左侧车道标签 + 中间 SVG 时间区 -->
+        <div id="main-area">
+          <div id="lane-labels">
+            <div id="lane-labels-inner"></div>
+          </div>
+          <div id="tree-svg-wrap">
+            <svg id="tree-svg"></svg>
+          </div>
+        </div>
+
+        <!-- 底部小地图 -->
+        <div id="minimap-row">
+          <div id="minimap-corner">全局缩略</div>
+          <div id="minimap-svg-wrap">
+            <svg id="minimap-svg"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧可收起抽屉 -->
+      <aside id="right-drawer">
+        <div id="drawer-header">
+          <div class="drawer-tabs">
+            <button class="drawer-tab-btn active" data-tab="detail">详情</button>
+            <button class="drawer-tab-btn" data-tab="compare">同期对比</button>
+            <button class="drawer-tab-btn" data-tab="milestones">里程碑对比</button>
+          </div>
+          <button id="drawer-toggle-btn" class="btn-icon" title="收起面板">✕</button>
+        </div>
+        <div id="drawer-body"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="tooltip"></div>
+
+  <!-- 数据脚本 -->
+  <script src="js/data/core.js"></script>
+  <script src="js/data/regions.js"></script>
+  <script src="js/data/events-world.js"></script>
+  <script src="js/data/events-africa.js"></script>
+  <script src="js/data/events-westasia.js"></script>
+  <script src="js/data/events-europe.js"></script>
+  <script src="js/data/events-steppe-southasia.js"></script>
+  <script src="js/data/events-china.js"></script>
+  <script src="js/data/events-eastasia.js"></script>
+  <script src="js/data/events-sea-oceania.js"></script>
+  <script src="js/data/events-americas.js"></script>
+  <script src="js/data/links.js"></script>
+
+  <!-- 核心逻辑脚本 -->
+  <script src="js/scale.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/panels.js"></script>
+  <script src="js/interaction.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
