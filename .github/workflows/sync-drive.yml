@@ -1,0 +1,29 @@
+name: Sync to Google Drive
+
+on:
+  push:
+    branches:
+      - 'main' # 每次推送到 main 分支时触发；该 Action 仅支持单一分支或标签引用
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 必填：Action 依赖完整 Git 历史计算文件哈希
+          lfs: true      # 如仓库使用了 Git LFS 请保留
+
+      - name: Sync to Google Drive
+        uses: guillep2k/gitub-to-drive@latest # 注意原仓库拼写为 gitub（无 h）
+        env:
+          GOOGLE_KEY: ${{ secrets.GOOGLE_KEY }}
+          GDRIVE_FOLDERID: ${{ vars.GDRIVEFOLDERID }}
+          GIT_ORIGIN: ${{ vars.GIT_ORIGIN }}
+          # 以下为可选项，按需取消注释并在 GitHub Variables/Secrets 中配置
+          # GIT_SUBDIR: ${{ vars.GIT_SUBDIR }}       # 仅同步仓库内某个子目录，默认 "."
+          # GIT_GLOB: ${{ vars.GIT_GLOB }}           # 按通配符过滤文件，多条用 | 分隔
+          # SLACK_TOKEN: ${{ secrets.SLACK_TOKEN }}
+          # SLACK_CHANNELS: ${{ secrets.SLACK_CHANNELS }}
+
