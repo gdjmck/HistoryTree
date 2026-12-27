@@ -16,7 +16,7 @@ jobs:
           lfs: true      # 如仓库使用了 Git LFS 请保留
 
       - name: Sync to Google Drive
-        uses: guillep2k/gitub-to-drive@latest # 注意原仓库拼写为 gitub（无 h）
+        uses: guillep2k/github-to-drive@latest
         env:
           GOOGLE_KEY: ${{ secrets.GOOGLE_KEY }}
           GDRIVE_FOLDERID: ${{ vars.GDRIVEFOLDERID }}
